@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <style>
+    body {
+      background-color: #d5e9f4;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    #calculator {
+      background-color: #000000;
+      width: 300px;
+      padding: 20px;
+      margin: 60px auto;
+      border-radius: 20px;
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    #display {
+      background-color: black;
+      color: white;
+      font-size: 32px;
+      height: 60px;
+      text-align: right;
+      padding: 10px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gray {
+      background-color: #a5a5a5;
+      color: black;
+    }
+
+    .dark {
+      background-color: #333333;
+      color: white;
+    }
+
+    .orange {
+      background-color: #ff9500;
+      color: white;
+    }
+
+    .btn:hover {
+      filter: brightness(1.2);
+    }
+
+    .zero {
+      grid-column: span 2;
+      width: 100%;
+      border-radius: 35px;
+      justify-content: flex-start;
+      padding-left: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="calculator">
+    <div id="display">0</div>
+    <div class="buttons">
+      <div class="btn gray" onclick="clearDisplay()">AC</div>
+      <div class="btn gray" onclick="deleteLast()">DEL</div>
+      <div class="btn gray" onclick="appendValue('%')">%</div>
+      <div class="btn orange" onclick="appendValue('/')">/</div>
+
+      <div class="btn dark" onclick="appendValue('7')">7</div>
+      <div class="btn dark" onclick="appendValue('8')">8</div>
+      <div class="btn dark" onclick="appendValue('9')">9</div>
+      <div class="btn orange" onclick="appendValue('*')">*</div>
+
+      <div class="btn dark" onclick="appendValue('4')">4</div>
+      <div class="btn dark" onclick="appendValue('5')">5</div>
+      <div class="btn dark" onclick="appendValue('6')">6</div>
+      <div class="btn orange" onclick="appendValue('-')">-</div>
+
+      <div class="btn dark" onclick="appendValue('1')">1</div>
+      <div class="btn dark" onclick="appendValue('2')">2</div>
+      <div class="btn dark" onclick="appendValue('3')">3</div>
+      <div class="btn orange" onclick="appendValue('+')">+</div>
+
+      <div class="btn dark zero" onclick="appendValue('0')">0</div>
+      <div class="btn dark" onclick="appendValue('.')">.</div>
+      <div class="btn orange" onclick="calculate()">=</div>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+      if (display.innerText === '0' && value !== '.') {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = '0';
+    }
+
+    function deleteLast() {
+      if (display.innerText.length === 1 || display.innerText === 'Error') {
+        display.innerText = '0';
+      } else {
+        display.innerText = display.innerText.slice(0, -1);
+      }
+    }
+
+    function calculate() {
+      try {
+        let expression = display.innerText.replace('%', '/100');
+        let result = eval(expression);
+        display.innerText = result;
+      } catch {
+        display.innerText = 'Error';
+      }
+    }
+  </script>
+
+</body>
+</html>
